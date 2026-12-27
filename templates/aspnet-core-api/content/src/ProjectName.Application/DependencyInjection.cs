@@ -16,9 +16,10 @@ namespace ProjectName.Application
     {
         private static readonly ProxyGenerator ProxyGenerator = new();
 
-        public static void AddApplication(this IServiceCollection services)
+        public static void AddApplication(this IServiceCollection services, string autoMapperLicenseKey = null)
         {
-            services.AddAutoMapper(typeof(DependencyInjection));
+            services.AddAutoMapper(options => options.LicenseKey = autoMapperLicenseKey,
+                typeof(DependencyInjection));
             services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
             services.Scan(scan => scan

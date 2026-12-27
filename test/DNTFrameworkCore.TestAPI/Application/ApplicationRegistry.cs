@@ -22,7 +22,8 @@ namespace DNTFrameworkCore.TestAPI.Application
         {
             services.Configure<ProjectOptions>(configuration.Bind);
 
-            services.AddAutoMapper(typeof(ApplicationRegistry));
+            services.AddAutoMapper(options => options.LicenseKey = configuration["AutoMapper:LicenseKey"],
+                typeof(ApplicationRegistry));
             services.AddValidatorsFromAssembly(typeof(ApplicationRegistry).Assembly);
             services.Scan(scan => scan
                 .FromCallingAssembly()

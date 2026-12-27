@@ -1,16 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DNTFrameworkCore.EFCore" Version="6.0.0" />
-    <PackageReference Include="DNTFrameworkCore.EFCore.SqlServer" Version="6.0.0" />
-    <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.9.5" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.36" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="6.0.1" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="6.0.1" />
+    <PackageReference Include="DNTFrameworkCore.EFCore" Version="11.0.0" />
+    <PackageReference Include="DNTFrameworkCore.EFCore.SqlServer" Version="11.0.0" />
+    <PackageReference Include="EFCoreSecondLevelCacheInterceptor.MemoryCache" Version="5.6.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>

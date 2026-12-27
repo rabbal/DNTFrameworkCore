@@ -107,7 +107,7 @@ namespace ProjectName.UnitTests.Application
             };
 
             //Act & Assert
-            validator.ShouldHaveValidationErrorFor(x => x.Name, model)
+            validator.TestValidate(model).ShouldHaveValidationErrorFor(x => x.Name)
                 .WithErrorMessage("Role.Fields.Name.Unique");
         }
 
@@ -117,7 +117,7 @@ namespace ProjectName.UnitTests.Application
             //Arrange
             _serviceProvider.RunScoped<IDbContext>(context =>
             {
-                context.Set<Role>().Add(new Role {Name = "ExistingName"});
+                context.Set<Role>().Add(new Role {Name = "ExistingName", NormalizedName = Role.NormalizeName("ExistingName")});
                 context.SaveChanges();
             });
 

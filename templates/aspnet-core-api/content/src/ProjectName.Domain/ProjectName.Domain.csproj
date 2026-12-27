@@ -1,15 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DNTFrameworkCore" Version="6.0.0" />
-    <!-- Override older transitive dependencies in the published DNTFrameworkCore 6.0.0 package. -->
-    <PackageReference Include="Castle.Core" Version="5.2.1" />
-    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="6.0.3" />
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.8.2" />
+    <PackageReference Include="DNTFrameworkCore" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

@@ -9,17 +9,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Setup .NET
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 6.0.x
+        global-json-file: global.json
     - name: Restore dependencies
       run: dotnet restore nupkg/nupkg.sln
     - name: Build
       run: dotnet build nupkg/nupkg.sln --no-restore --configuration Release
-    #- name: Test
-     # run: dotnet test --no-build --verbosity normal
     - name: Pack
       run: dotnet pack nupkg/nupkg.sln -o temp_nupkg --configuration Release
     - name: Push Packages
