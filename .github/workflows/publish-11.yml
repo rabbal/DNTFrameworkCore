@@ -1,0 +1,63 @@
+name: Publish DNTFrameworkCore 11.0.0
+
+on:
+  push:
+    branches: [release/nuget-11.0.0]
+
+permissions:
+  contents: read
+
+concurrency: nuget-release-11-0-0
+
+jobs:
+  publish:
+    if: github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check NuGet publishing configuration
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "::error::Set the NUGET_API_KEY repository secret and re-run this job."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: d685c761bfbf147457a812ed6dabb1a01574fa15
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - name: Pack .NET 11 libraries
+        run: dotnet pack nupkg/nupkg.sln -c Release -o "$RUNNER_TEMP/packages"
+      - name: Test and pack the API template with local dependencies
+        run: |
+          dotnet restore templates/aspnet-core-api/content/ProjectName.sln --source "$RUNNER_TEMP/packages" --source https://api.nuget.org/v3/index.json
+          dotnet test templates/aspnet-core-api/content/ProjectName.sln -c Release --no-restore
+          dotnet pack templates/aspnet-core-api/nupkg.csproj -c Release -o "$RUNNER_TEMP/packages"
+      - name: Publish the nine version 11.0.0 packages to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/packages"
+          packages=(
+            DNTFrameworkCore
+            DNTFrameworkCore.EFCore
+            DNTFrameworkCore.EFCore.SqlServer
+            DNTFrameworkCore.FluentValidation
+            DNTFrameworkCore.Licensing
+            DNTFrameworkCore.Web
+            DNTFrameworkCore.Web.EFCore
+            DNTFrameworkCore.Web.Tenancy
+            DNTFrameworkCoreTemplateAPI
+          )
+          for id in "${packages[@]}"; do
+            test -s "$id.11.0.0.nupkg"
+          done
+          for id in "${packages[@]}"; do
+            dotnet nuget push "$id.11.0.0.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done
