@@ -12,7 +12,7 @@ concurrency: nuget-release-11-0-0
 
 jobs:
   build:
-    if: github.event.before == '2fc5883b05ed6b7064c09249fb18883b1a6fa740'
+    if: github.event.before == 'b45722f719fb0454d255f0c3714f4bf408f3c403'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,6 +42,7 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    environment: "aspnet-core-api-template.yml"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
