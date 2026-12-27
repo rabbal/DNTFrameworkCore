@@ -52,7 +52,7 @@ namespace ProjectName.Infrastructure
             //TODO: See https://github.com/VahidN/EFCoreSecondLevelCacheInterceptor
             services.AddEFSecondLevelCache(options =>
                 options.UseMemoryCacheProvider(CacheExpirationMode.Absolute, TimeSpan.FromMinutes(10))
-                    .DisableLogging(true));
+                    .ConfigureLogging(false));
         }
     }
 }

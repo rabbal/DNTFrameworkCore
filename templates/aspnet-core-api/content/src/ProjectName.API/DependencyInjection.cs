@@ -77,7 +77,6 @@ namespace ProjectName.API
                     options.JsonSerializerOptions.WriteIndented = true;
                     options.JsonSerializerOptions.DictionaryKeyPolicy = JsonNamingPolicy.CamelCase;
                     options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
-                    options.JsonSerializerOptions.IgnoreNullValues = false;
                     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
                 })
                 .ConfigureApiBehaviorOptions(options => { options.UseFailureProblemDetailResponseFactory(); });
@@ -178,7 +177,7 @@ namespace ProjectName.API
                         {
                             var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>()
                                 .CreateLogger(nameof(JwtBearerEvents));
-                            logger.LogError("Authentication failed.", context.Exception);
+                            logger.LogError(context.Exception, "Authentication failed.");
                             return Task.CompletedTask;
                         },
                         OnTokenValidated = context =>
@@ -204,7 +203,7 @@ namespace ProjectName.API
                         {
                             var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>()
                                 .CreateLogger(nameof(JwtBearerEvents));
-                            logger.LogError("OnChallenge error", context.Error, context.ErrorDescription);
+                            logger.LogError("Authentication challenge failed with {Error}", context.Error);
                             return Task.CompletedTask;
                         }
                     };

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Reflection;
@@ -7,7 +6,6 @@ using DNTFrameworkCore.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace DNTFrameworkCore.EFCore.Context.Converters.Json
@@ -37,24 +35,14 @@ namespace DNTFrameworkCore.EFCore.Context.Converters.Json
             if (modelBuilder == null)
                 throw new ArgumentNullException(nameof(modelBuilder));
 
-            foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+            foreach (var entityType in modelBuilder.Model.GetEntityTypes().ToList())
             {
-                var typeBase = typeof(TypeBase);
-                if (skipConventionalEntities)
-                {
-                    var typeConfigurationSource = typeBase
-                        .GetField("_configurationSource", BindingFlags.NonPublic | BindingFlags.Instance)
-                        ?.GetValue(entityType)?.ToString();
-                    if (Enum.TryParse(typeConfigurationSource, out ConfigurationSource typeSource) &&
-                        typeSource == ConfigurationSource.Convention) continue;
-                }
-
-                var ignoredMembers =
-                    typeBase.GetField("_ignoredMembers", BindingFlags.NonPublic | BindingFlags.Instance)
-                        ?.GetValue(entityType) as Dictionary<string, ConfigurationSource>;
+                var metadata = (IConventionEntityType) entityType;
+                if (skipConventionalEntities && metadata.GetConfigurationSource() == ConfigurationSource.Convention)
+                    continue;
 
                 bool NotIgnored(PropertyInfo property) =>
-                    property != null && !ignoredMembers.ContainsKey(property.Name) &&
+                    property != null && !metadata.IsIgnored(property.Name) &&
                     property.CustomAttributes.All(a => a.AttributeType != typeof(NotMappedAttribute));
 
                 foreach (var clrProperty in entityType.ClrType.GetProperties()

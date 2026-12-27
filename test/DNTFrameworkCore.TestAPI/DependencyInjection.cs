@@ -64,7 +64,6 @@ namespace DNTFrameworkCore.TestAPI
                     options.JsonSerializerOptions.WriteIndented = true;
                     options.JsonSerializerOptions.DictionaryKeyPolicy = JsonNamingPolicy.CamelCase;
                     options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
-                    options.JsonSerializerOptions.IgnoreNullValues = false;
                     options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault;
                     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
                 })
@@ -168,7 +167,7 @@ namespace DNTFrameworkCore.TestAPI
                         {
                             var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>()
                                 .CreateLogger(nameof(JwtBearerEvents));
-                            logger.LogError("Authentication Failed", context.Exception);
+                            logger.LogError(context.Exception, "Authentication failed.");
                             return Task.CompletedTask;
                         },
                         OnTokenValidated = async context =>
@@ -193,7 +192,7 @@ namespace DNTFrameworkCore.TestAPI
                         {
                             var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>()
                                 .CreateLogger(nameof(JwtBearerEvents));
-                            logger.LogError("OnChallenge Error", context.Error, context.ErrorDescription);
+                            logger.LogError("Authentication challenge failed with {Error}", context.Error);
                             return Task.CompletedTask;
                         }
                     };

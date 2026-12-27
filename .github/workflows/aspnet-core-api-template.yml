@@ -9,17 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Setup .NET
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: 6.0.428
+        global-json-file: global.json
+    - name: Build local framework packages for the template
+      run: dotnet pack nupkg/nupkg.sln --configuration Release --output "$RUNNER_TEMP/framework"
     - name: Restore dependencies
-      run: dotnet restore templates/aspnet-core-api/content/ProjectName.sln
+      run: dotnet restore templates/aspnet-core-api/content/ProjectName.sln --source "$RUNNER_TEMP/framework" --source https://api.nuget.org/v3/index.json
     - name: Build
-      run: dotnet build templates/aspnet-core-api/content/ProjectName.sln --configuration Release
+      run: dotnet build templates/aspnet-core-api/content/ProjectName.sln --configuration Release --no-restore
+    - name: Test template
+      run: dotnet test templates/aspnet-core-api/content/ProjectName.sln --configuration Release --no-build
     - name: Pack
-      run: dotnet pack templates/aspnet-core-api/nupkg.csproj -o templates/aspnet-core-api
+      run: dotnet pack templates/aspnet-core-api/nupkg.csproj --configuration Release -o templates/aspnet-core-api
     - name: Push Packages
       run: dotnet nuget push templates/aspnet-core-api/*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
 

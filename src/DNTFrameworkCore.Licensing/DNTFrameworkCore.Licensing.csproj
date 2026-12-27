@@ -8,8 +8,8 @@
         <RootNamespace>DNTFrameworkCore.Licensing</RootNamespace>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="System.Management" Version="6.0.2" />
-        <PackageReference Include="System.Security.Cryptography.Xml" Version="6.0.2" />
+        <PackageReference Include="System.Management" Version="11.0.1" />
+        <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\DNTFrameworkCore\DNTFrameworkCore.csproj" />

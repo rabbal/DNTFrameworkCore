@@ -20,6 +20,15 @@ namespace ProjectName.UnitTests.Application
         private ITranslationService _translation;
         private IServiceProvider _serviceProvider;
 
+        private static User ExistingUser(string userName, string displayName) => new()
+        {
+            UserName = userName,
+            NormalizedUserName = User.NormalizeUserName(userName),
+            DisplayName = displayName,
+            NormalizedDisplayName = User.NormalizeDisplayName(displayName),
+            PasswordHash = "test-only"
+        };
+
         [SetUp]
         public void Init()
         {
@@ -90,7 +99,7 @@ namespace ProjectName.UnitTests.Application
             //Arrange
             _serviceProvider.RunScoped<IDbContext>(context =>
             {
-                context.Set<User>().Add(new User {DisplayName = "FirstName", NormalizedDisplayName = User.NormalizeDisplayName("FirstName")});
+                context.Set<User>().Add(ExistingUser("UserName", "FirstName"));
                 context.SaveChanges();
             });
 
@@ -116,7 +125,7 @@ namespace ProjectName.UnitTests.Application
             //Arrange
             _serviceProvider.RunScoped<IDbContext>(context =>
             {
-                context.Set<User>().Add(new User {DisplayName = "Maryam Mousalou", NormalizedDisplayName = "Maryam Mousalou"});
+                context.Set<User>().Add(ExistingUser("UserName", "Existing Display Name"));
                 context.SaveChanges();
             });
 
@@ -217,7 +226,7 @@ namespace ProjectName.UnitTests.Application
             _serviceProvider.RunScoped<IDbContext>(context =>
             {
                 context.Set<User>()
-                    .Add(new User {UserName = "UserName", NormalizedUserName = "UserName".ToUpperInvariant()});
+                    .Add(ExistingUser("UserName", "Existing Display Name"));
                 context.SaveChanges();
             });
 
@@ -243,7 +252,7 @@ namespace ProjectName.UnitTests.Application
             //Arrange
             _serviceProvider.RunScoped<IDbContext>(context =>
             {
-                context.Set<User>().Add(new User {UserName = "UserName", NormalizedUserName = "UserName"});
+                context.Set<User>().Add(ExistingUser("UserName", "Existing Display Name"));
                 context.SaveChanges();
             });
 

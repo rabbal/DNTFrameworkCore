@@ -51,7 +51,7 @@ namespace ProjectName.API
                 .WithEnvironmentPath();
 
             services.AddInfrastructure(_configuration);
-            services.AddApplication();
+            services.AddApplication(_configuration["AutoMapper:LicenseKey"]);
             services.AddWebApp();
             services.AddJwtAuthentication(_configuration);
 

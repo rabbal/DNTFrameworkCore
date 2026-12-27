@@ -228,7 +228,7 @@ namespace DNTFrameworkCore.EFCore.Context
 
         public int ExecuteSqlInterpolatedCommand(FormattableString query)
         {
-            return Database.ExecuteSqlInterpolated(query);
+            return Database.ExecuteSql(query);
         }
 
         public int ExecuteSqlRawCommand(string query, params object[] parameters)
@@ -238,7 +238,7 @@ namespace DNTFrameworkCore.EFCore.Context
 
         public Task<int> ExecuteSqlInterpolatedCommandAsync(FormattableString query)
         {
-            return Database.ExecuteSqlInterpolatedAsync(query);
+            return Database.ExecuteSqlAsync(query);
         }
 
         public Task<int> ExecuteSqlRawCommandAsync(string query, params object[] parameters)

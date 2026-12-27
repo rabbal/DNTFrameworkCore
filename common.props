@@ -1,8 +1,8 @@
 <Project>
     <PropertyGroup>
-        <VersionPrefix>6.0.0</VersionPrefix>
+        <VersionPrefix>11.0.0</VersionPrefix>
         <Authors>Salar Rabbal</Authors>
-        <TargetFramework>net6.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <LangVersion>latest</LangVersion>
         <PackageProjectUrl>https://github.com/rabbal/DNTFrameworkCore</PackageProjectUrl>
         <PackageIcon>nupkg.png</PackageIcon>

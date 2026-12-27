@@ -9,7 +9,6 @@
     <PackageTags>dotnet-new;templates;DNTFrameworkCore;dotnet;</PackageTags>
 	<PackageProjectUrl>https://github.com/Rabbal/DNTFrameworkCore</PackageProjectUrl>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <TargetFramework>net6.0</TargetFramework>
 
     <IncludeContentInPack>true</IncludeContentInPack>
     <IncludeBuildOutput>false</IncludeBuildOutput>
@@ -18,7 +17,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="content\**\*" Exclude="content\**\bin\**;content\**\obj\**" />
+    <Content Include="content\**\*" Exclude="content\**\bin\**;content\**\obj\**;content\**\TestResults\**" />
     <Compile Remove="**\*" />
   </ItemGroup>
 </Project>

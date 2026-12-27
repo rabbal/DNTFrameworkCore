@@ -1,9 +1,5 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <Import Project="..\..\common.props" />
-    <PropertyGroup>
-        <TargetFramework>net6.0</TargetFramework>
-        <LangVersion>latest</LangVersion>
-    </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="FluentValidation" Version="10.4.0" />

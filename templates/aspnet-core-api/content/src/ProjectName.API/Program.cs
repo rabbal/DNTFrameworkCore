@@ -40,7 +40,7 @@ namespace ProjectName.API
                         logging.AddConsole();
                         logging.AddDebug();
                         logging.AddEventSourceLogger();
-                        logging.AddEventLog();
+                        if (System.OperatingSystem.IsWindows()) logging.AddEventLog();
                     }
                 });
     }
