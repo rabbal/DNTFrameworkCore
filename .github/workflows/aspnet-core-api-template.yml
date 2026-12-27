@@ -1,29 +1,76 @@
-name: build aspnet-core-api template
+name: Publish DNTFrameworkCoreTemplateAPI 11.0.0
 
 on:
-  workflow_dispatch:
   push:
-    tags:        
-      - v*
+    branches: [release/nuget-11.0.0]
+    paths: [.github/workflows/aspnet-core-api-template.yml]
+
+permissions:
+  contents: read
+
+concurrency: nuget-release-11-0-0
+
 jobs:
   build:
+    if: github.event.before == 'b45722f719fb0454d255f0c3714f4bf408f3c403'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-    - uses: actions/checkout@v7
-    - name: Setup .NET
-      uses: actions/setup-dotnet@v6
-      with:
-        global-json-file: global.json
-    - name: Build local framework packages for the template
-      run: dotnet pack nupkg/nupkg.sln --configuration Release --output "$RUNNER_TEMP/framework"
-    - name: Restore dependencies
-      run: dotnet restore templates/aspnet-core-api/content/ProjectName.sln --source "$RUNNER_TEMP/framework" --source https://api.nuget.org/v3/index.json
-    - name: Build
-      run: dotnet build templates/aspnet-core-api/content/ProjectName.sln --configuration Release --no-restore
-    - name: Test template
-      run: dotnet test templates/aspnet-core-api/content/ProjectName.sln --configuration Release --no-build
-    - name: Pack
-      run: dotnet pack templates/aspnet-core-api/nupkg.csproj --configuration Release -o templates/aspnet-core-api
-    - name: Push Packages
-      run: dotnet nuget push templates/aspnet-core-api/*.nupkg -k ${{ secrets.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: d685c761bfbf147457a812ed6dabb1a01574fa15
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - name: Pack .NET 11 libraries
+        run: dotnet pack nupkg/nupkg.sln -c Release -o "$RUNNER_TEMP/packages"
+      - name: Test and pack the API template with local dependencies
+        run: |
+          dotnet restore templates/aspnet-core-api/content/ProjectName.sln --source "$RUNNER_TEMP/packages" --source https://api.nuget.org/v3/index.json
+          dotnet test templates/aspnet-core-api/content/ProjectName.sln -c Release --no-restore
+          dotnet pack templates/aspnet-core-api/nupkg.csproj -c Release -o "$RUNNER_TEMP/packages"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nuget-11.0.0
+          path: ${{ runner.temp }}/packages/DNTFrameworkCoreTemplateAPI.11.0.0.nupkg
+          if-no-files-found: error
+          retention-days: 7
 
+  publish:
+    needs: build
+    permissions:
+      id-token: write
+      contents: read
+    environment: "aspnet-core-api-template.yml"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          dotnet-version: '11.0.101'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nuget-11.0.0
+          path: ${{ runner.temp }}/packages
+      - name: Sign in to NuGet.org with GitHub OIDC
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        id: login
+        with:
+          user: rabbal
+      - name: Publish the API template to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/packages"
+          packages=(
+            DNTFrameworkCoreTemplateAPI
+          )
+          for id in "${packages[@]}"; do
+            test -s "$id.11.0.0.nupkg"
+          done
+          for id in "${packages[@]}"; do
+            dotnet nuget push "$id.11.0.0.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          done

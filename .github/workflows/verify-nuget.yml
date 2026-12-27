@@ -1,0 +1,46 @@
+name: Verify NuGet.org downloads for DNTFrameworkCore 11.0.0
+on:
+  push:
+    branches: [release/nuget-11.0.0]
+    paths: [.github/workflows/verify-nuget.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Download all nine packages from the public NuGet feed and check their manifests
+        shell: python
+        run: |
+          import io, time, urllib.error, urllib.request, xml.etree.ElementTree as ET, zipfile
+
+          version = "11.0.0"
+          pending = set(["DNTFrameworkCore","DNTFrameworkCore.EFCore","DNTFrameworkCore.EFCore.SqlServer","DNTFrameworkCore.FluentValidation","DNTFrameworkCore.Licensing","DNTFrameworkCore.Web","DNTFrameworkCore.Web.EFCore","DNTFrameworkCore.Web.Tenancy","DNTFrameworkCoreTemplateAPI"])
+          deadline = time.monotonic() + 900
+          while pending:
+              for name in sorted(pending):
+                  path = f"{name.lower()}/{version}/{name.lower()}.{version}.nupkg"
+                  try:
+                      with urllib.request.urlopen("https://api.nuget.org/v3-flatcontainer/" + path, timeout=20) as response:
+                          data = response.read()
+                  except urllib.error.HTTPError as error:
+                      if error.code == 404:
+                          continue
+                      raise
+                  with zipfile.ZipFile(io.BytesIO(data)) as package:
+                      assert package.testzip() is None
+                      manifest, = [p for p in package.namelist() if p.endswith(".nuspec")]
+                      metadata = ET.fromstring(package.read(manifest)).find("{*}metadata")
+                      assert metadata.findtext("{*}id") == name
+                      assert metadata.findtext("{*}version") == version
+                      if name == "DNTFrameworkCoreTemplateAPI":
+                          assert any(p.endswith(".template.config/template.json") for p in package.namelist())
+                      else:
+                          assert f"lib/net11.0/{name}.dll" in package.namelist()
+                  print(f"Verified {name} {version} ({len(data)} bytes)", flush=True)
+                  pending.remove(name)
+              if pending:
+                  if time.monotonic() > deadline:
+                      raise RuntimeError(f"Missing packages: {sorted(pending)}")
+                  print(f"Waiting for {len(pending)} packages", flush=True)
+                  time.sleep(30)
