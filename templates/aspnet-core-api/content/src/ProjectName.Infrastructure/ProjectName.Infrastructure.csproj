@@ -7,10 +7,10 @@
   <ItemGroup>
     <PackageReference Include="DNTFrameworkCore.EFCore" Version="6.0.0" />
     <PackageReference Include="DNTFrameworkCore.EFCore.SqlServer" Version="6.0.0" />
-    <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.2.4" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="6.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="6.0.0" />
+    <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.9.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.36" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="6.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="6.0.1" />
   </ItemGroup>
 
   <ItemGroup>
