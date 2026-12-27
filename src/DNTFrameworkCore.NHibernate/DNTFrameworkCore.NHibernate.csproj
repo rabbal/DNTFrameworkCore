@@ -6,8 +6,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="FluentNHibernate" Version="3.1.0" />
-      <PackageReference Include="NHibernate" Version="5.3.10" />
+      <PackageReference Include="FluentNHibernate" Version="3.5.0" />
+      <PackageReference Include="NHibernate" Version="5.7.1" />
+      <!-- Antlr3.Runtime pulls in older versions via NETStandard.Library 1.6. -->
+      <PackageReference Include="System.Net.Http" Version="4.3.4" />
+      <PackageReference Include="System.Security.Cryptography.X509Certificates" Version="4.3.2" />
     </ItemGroup>
 
     <ItemGroup>

@@ -6,22 +6,24 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.2.4" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="6.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.0">
+        <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.9.5" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="6.0.36" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="6.0.36" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.36">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="6.0.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="6.0.36" />
         <PackageReference Include="AutoMapper" Version="10.1.1" />
         <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.1" />
-        <PackageReference Include="Microsoft.Extensions.Caching.SqlServer" Version="6.0.0" />
+        <PackageReference Include="Microsoft.Extensions.Caching.SqlServer" Version="6.0.36" />
+        <!-- Override the older Azure.Identity dependency from the SQL Server cache provider. -->
+        <PackageReference Include="Azure.Identity" Version="1.12.1" />
         <PackageReference Include="Scrutor" Version="3.3.0" />
-        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
-        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.2.3" />
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.0" />
-        <PackageReference Include="MappingGenerator" Version="2021.10.32" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.9.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.36" />
+        <PackageReference Include="MappingGenerator" Version="2023.7.64" />
     </ItemGroup>
 
     <ItemGroup>

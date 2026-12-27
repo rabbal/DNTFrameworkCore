@@ -10,7 +10,8 @@
         <PackageReference Include="Scrutor" Version="3.3.0" />
         <PackageReference Include="AutoMapper" Version="10.1.1" />
         <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.1" />
-        <PackageReference Include="MappingGenerator" Version="2021.10.32" />
+        <PackageReference Include="MappingGenerator" Version="2023.7.64" />
+        <PackageReference Include="System.Text.Json" Version="6.0.11" />
     </ItemGroup>
 
     <ItemGroup>

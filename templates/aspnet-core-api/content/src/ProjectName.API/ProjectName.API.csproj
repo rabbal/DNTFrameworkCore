@@ -7,10 +7,10 @@
     <ItemGroup>
         <PackageReference Include="DNTFrameworkCore.Web" Version="6.0.0" />
         <PackageReference Include="DNTFrameworkCore.Web.EFCore" Version="6.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.0" />
-        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
-        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.2.3" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.36" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="6.9.0" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.36" />
     </ItemGroup>
 
     <ItemGroup>

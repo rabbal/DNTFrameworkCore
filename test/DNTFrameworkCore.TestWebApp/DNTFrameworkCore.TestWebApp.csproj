@@ -8,16 +8,16 @@
     <ItemGroup>
         <PackageReference Include="AutoMapper" Version="10.1.1" />
         <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="8.1.1" />
-        <PackageReference Include="DNTPersianUtils.Core" Version="5.4.0" />
-        <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.2.4" />
-        <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="6.0.0" />
-        <PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="2.1.113" />
+        <PackageReference Include="DNTPersianUtils.Core" Version="5.9.1" />
+        <PackageReference Include="EFCoreSecondLevelCacheInterceptor" Version="3.9.5" />
+        <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="6.0.36" />
+        <PackageReference Include="Microsoft.Web.LibraryManager.Build" Version="2.1.175" />
         <PackageReference Include="Scrutor" Version="3.3.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.0">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.36">
           <PrivateAssets>all</PrivateAssets>
           <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="MappingGenerator" Version="2021.10.32" />
+        <PackageReference Include="MappingGenerator" Version="2023.7.64" />
     </ItemGroup>
 
     <ItemGroup>

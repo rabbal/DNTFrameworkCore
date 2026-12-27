@@ -28,7 +28,7 @@
       "destination": "wwwroot/lib/jquery-validation-unobtrusive/dist/"
     },
     {
-      "provider": "unpkg",
+      "provider": "jsDelivr",
       "library": "nprogress@0.2.0",
       "destination": "wwwroot/lib/nprogress/dist/",
       "files": [
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "provider": "unpkg",
+      "provider": "jsDelivr",
       "library": "gijgo@1.9.13",
       "destination": "wwwroot/lib/gijgo/dist",
       "files": [

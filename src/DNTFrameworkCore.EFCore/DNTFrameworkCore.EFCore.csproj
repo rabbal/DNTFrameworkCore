@@ -15,9 +15,11 @@
         <Folder Include="Context\Converters\Encryption" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="6.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.0" />
-        <PackageReference Include="Polly" Version="7.2.2" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" Version="6.0.36" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="6.0.36" />
+        <PackageReference Include="Microsoft.Extensions.Hosting" Version="6.0.1" />
+        <PackageReference Include="Polly" Version="7.2.4" />
+        <!-- Hosting 6.0.1 still resolves System.Text.Json 6.0.0. -->
+        <PackageReference Include="System.Text.Json" Version="6.0.11" />
     </ItemGroup>
 </Project>
