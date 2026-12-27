@@ -15,33 +15,6 @@ Extensible Infrastructure for Building High-Quality Web Applications Based on AS
 * Less bug and stop bug propagation 
 * Reduce the training time of the new developer with low knowledge about OOP and OOD
 
-### Building for .NET 11
-
-The 11.x packages target `net11.0` only. Install the .NET 11 SDK specified in
-[global.json](global.json) or a newer stable .NET 11 feature band.
-Build the libraries before restoring the API template so it can resolve the local packages.
-
-```sh
-dotnet build DNTFrameworkCore.sln -c Release
-dotnet test DNTFrameworkCore.sln -c Release --no-build
-dotnet pack nupkg/nupkg.sln -c Release -o artifacts/framework
-dotnet restore templates/aspnet-core-api/content/ProjectName.sln --source ./artifacts/framework --source https://api.nuget.org/v3/index.json
-dotnet test templates/aspnet-core-api/content/ProjectName.sln -c Release --no-restore
-dotnet pack templates/aspnet-core-api/nupkg.csproj -c Release -o artifacts/template
-```
-
-The SQL Server numbering tests use Windows LocalDB. Hardware fingerprinting uses Windows Management Instrumentation.
-The API template tests use SQLite and the EF Core in-memory provider.
-
-The API template, TestAPI and TestWebApp use [AutoMapper 15](https://docs.automapper.io/en/stable/15.0-Upgrade-Guide.html).
-Supply your own license key through the `AutoMapper__LicenseKey` environment variable or the
-`AutoMapper:LicenseKey` configuration entry in your secret store. Keep keys out of source control.
-The framework libraries have no AutoMapper dependency.
-
-When upgrading from 6.x, target .NET 11 in the consuming application and update EF Core providers to 11.x.
-Dictionary extension calls to `AsReadOnly()` now use the .NET implementation.
-The static `DictionaryExtensions.AsReadOnly(dictionary)` method remains available.
-
 CRUD-based Thinking
 ----
 
